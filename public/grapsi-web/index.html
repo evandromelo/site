@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRAPSI Web — Carta Psicrométrica</title>
+<meta name="description" content="Carta psicrométrica interativa do GRAPSI, executada no navegador.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="logo">GRAPSI <small data-i18n="subtitle">Web · Carta Psicrométrica</small></div>
+  <div class="spacer"></div>
+  <select id="lang" class="lang" title="Idioma">
+    <option value="pt">Português</option>
+    <option value="en">English</option>
+    <option value="es">Español</option>
+  </select>
+</header>
+
+<main>
+  <aside class="sidebar">
+    <div class="card mode-state" id="entryCard">
+      <h3 data-i18n="input">Entrada de dados</h3>
+
+      <!-- Altitude + Pressão atmosférica (comuns a Ponto de Estado e Processos) -->
+      <div class="atm-row">
+        <div class="atm-field">
+          <label data-i18n="altitude">Altitude (m)</label>
+          <input id="alt" type="number" value="0" step="1">
+        </div>
+        <div class="atm-field">
+          <label data-i18n="atmp">Pressão atm. (kPa)</label>
+          <input id="patm" type="text" value="101,325" readonly>
+        </div>
+      </div>
+
+      <!-- Nível 1: categoria (Ponto de Estado x Processos) -->
+      <div class="seg seg-cat" id="catSeg">
+        <button data-cat="state" class="active" data-i18n="cat_state">Ponto de Estado</button>
+        <button data-cat="proc" data-i18n="cat_proc">Processos</button>
+      </div>
+
+      <!-- Nível 2: tipo de processo (só aparece em Processos) -->
+      <div class="procpick" id="procPick" hidden>
+        <label data-i18n="proc_type">Tipo de processo</label>
+        <select id="procType">
+          <option value="heat" data-i18n="proc_heat">Aquecimento ou Resfriamento</option>
+          <option value="humid_ur" data-i18n="proc_humid_ur">Umidificação adiabática: umidade relativa final</option>
+          <option value="humid_rm" data-i18n="proc_humid_rm">Umidificação adiabática: razão de mistura final</option>
+          <option value="humid_t" data-i18n="proc_humid_t">Umidificação adiabática: temperatura final</option>
+          <option value="mix" data-i18n="proc_mix">Mistura de dois fluxos de ar</option>
+        </select>
+      </div>
+
+      <!-- Cabeçalho contextual do modo ativo -->
+      <div class="modehead" id="modeHead"></div>
+
+      <!-- STATE -->
+      <div class="modebox" data-box="state">
+        <div class="row">
+          <label data-i18n="tbs_pe">Temperatura Bulbo seco (°C)</label>
+          <input id="s_tbs" type="number" value="25" step="0.1">
+        </div>
+        <div class="row">
+          <label data-i18n="second">Segunda prop.</label>
+          <select id="s_prop">
+            <option value="UR">Umidade relativa (%)</option>
+            <option value="TBU">Bulbo molhado (°C)</option>
+            <option value="TPO">Ponto de orvalho (°C)</option>
+            <option value="RM">Razão de mistura (g/kg)</option>
+          </select>
+        </div>
+        <div class="row">
+          <label id="s_val_lbl">Valor</label>
+          <input id="s_val" type="number" value="50" step="0.1">
+        </div>
+      </div>
+
+      <!-- HEAT -->
+      <div class="modebox" data-box="heat" hidden>
+        <div class="row"><label data-i18n="tbs_ini">Tbs inicial (°C)</label><input id="h_tbs" type="number" value="25" step="0.1"></div>
+        <div class="row"><label data-i18n="ur">UR inicial (%)</label><input id="h_ur" type="number" value="60" step="0.1"></div>
+        <div class="row"><label data-i18n="tbs_final">Bulbo seco final (°C)</label><input id="h_tbs2" type="number" value="40" step="0.1"></div>
+      </div>
+
+      <!-- UMIDIFICAÇÃO (3 variantes: alvo UR / RM / Temperatura final; campo final dinâmico) -->
+      <div class="modebox" data-box="humid" hidden>
+        <div class="row"><label data-i18n="tbs_ini">Tbs inicial (°C)</label><input id="u_tbs" type="number" value="40" step="0.1"></div>
+        <div class="row"><label data-i18n="ur">UR inicial (%)</label><input id="u_ur" type="number" value="20" step="0.1"></div>
+        <div class="row"><label id="u_final_lbl">UR final (%)</label><input id="u_final" type="number" value="60" step="0.1"></div>
+      </div>
+
+      <!-- MIX -->
+      <div class="modebox" data-box="mix" hidden>
+        <div class="row"><label data-i18n="tbs">TBS 1 (°C)</label><input id="m_tbs1" type="number" value="10" step="0.1"></div>
+        <div class="row"><label data-i18n="ur">UR 1 (%)</label><input id="m_ur1" type="number" value="80" step="0.1"></div>
+        <div class="row"><label data-i18n="flow">Vazão 1 (m³/s)</label><input id="m_q1" type="number" value="1" step="0.1"></div>
+        <div class="row"><label data-i18n="tbs">TBS 2 (°C)</label><input id="m_tbs2" type="number" value="35" step="0.1"></div>
+        <div class="row"><label data-i18n="ur">UR 2 (%)</label><input id="m_ur2" type="number" value="30" step="0.1"></div>
+        <div class="row"><label data-i18n="flow">Vazão 2 (m³/s)</label><input id="m_q2" type="number" value="1" step="0.1"></div>
+      </div>
+
+      <div class="row" style="margin-top:4px">
+        <button class="btn primary" id="calcBtn" style="flex:1">Calcular ponto</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="results">Resultados</h3>
+      <div id="resultBox"><p class="hint" data-i18n="no_result">Calcule um ponto para ver as propriedades.</p></div>
+    </div>
+
+    <div class="card no-print">
+      <h3 data-i18n="plotted">Pontos e processos</h3>
+      <div id="pointList" class="points"><p class="hint" data-i18n="empty_points">Nenhum ponto plotado.</p></div>
+      <div class="row" style="margin-top:6px">
+        <button class="btn danger" id="clearBtn" style="flex:1" data-i18n="clear">Limpar tudo</button>
+      </div>
+    </div>
+
+    <div class="card no-print">
+      <h3 data-i18n="scale">Escala do gráfico</h3>
+      <div class="row"><label>T min / max (°C)</label>
+        <input id="sc_tmin" type="number" value="0" style="flex:.5">
+        <input id="sc_tmax" type="number" value="50" style="flex:.5"></div>
+      <div class="row"><label>W máx (g/kg)</label><input id="sc_wmax" type="number" value="30"></div>
+      <div class="row"><button class="btn" id="applyScale" style="flex:1" data-i18n="apply">Aplicar escala</button>
+        <button class="btn" id="resetView" style="flex:1" data-i18n="reset">Restaurar</button></div>
+    </div>
+  </aside>
+
+  <section class="chartwrap">
+    <div class="toolbar no-print">
+      <button class="btn" id="zoomIn" title="Zoom +">➕</button>
+      <button class="btn" id="zoomOut" title="Zoom −">➖</button>
+      <button class="btn" id="fit" data-i18n="fit">Ajustar</button>
+      <span class="spacer" style="flex:1"></span>
+      <button class="btn btn-help" id="tutorialBtn" data-i18n="tutorial" title="Como usar o GRAPSI Web">Tutorial</button>
+      <button class="btn" id="expSvg" data-i18n="exp_svg">SVG</button>
+      <button class="btn" id="expPng" data-i18n="exp_png">PNG</button>
+      <button class="btn primary" id="expPdf" data-i18n="exp_pdf">PDF</button>
+      <button class="btn" id="printBtn" data-i18n="print">Imprimir</button>
+      <button class="btn" id="saveProj" title="Salvar projeto">💾</button>
+      <button class="btn" id="openProj" title="Abrir projeto">📂</button>
+      <button class="btn" id="shareBtn" title="Compartilhar por link">🔗</button>
+      <input id="fileInput" type="file" accept=".json,application/json" hidden>
+    </div>
+    <div class="chartarea" id="chartArea">
+      <svg id="chart" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="readout" id="readout"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Tutorial (modal) -->
+<div class="modal-backdrop no-print" id="tutorialModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Tutorial">
+    <button class="modal-close" id="tutorialClose" title="Fechar">✕</button>
+    <div class="modal-body">
+      <div id="tutorialContent"></div>
+      <div class="modal-foot">
+        <button class="btn primary" id="tutorialOk" data-i18n="tut_ok">Entendi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="grapsi-core.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

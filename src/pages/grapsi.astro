@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="GRAPSI - Gráfico Psicrométrico Digital · Evandro de Castro Melo"
+  description="GRAPSI: software que calcula as propriedades psicrométricas do ar úmido e as exibe em um gráfico."
+>
+  <section class="page-hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Software</p>
+        <h1>GRAPSI <span class="subtitle">Gráfico Psicrométrico Digital</span></h1>
+        <p class="lead">
+          Um software que calcula as propriedades psicrométricas do ar úmido e as exibe em um gráfico na tela do computador.
+        </p>
+      </div>
+      <figure class="page-figure">
+        <img
+          src="/img/grapsi_grafico_reduzido.jpg"
+          alt="Gráfico psicrométrico gerado pelo GRAPSI, com curvas de umidade relativa, entalpia e volume específico, e o Ponto 1 marcado em torno de 25 °C"
+          loading="eager"
+          decoding="async"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">O que ele faz</h2>
+      <div class="features">
+        <div class="feature">
+          <h3>Simula processos</h3>
+          <p>Aquecimento, resfriamento, umidificação adiabática e mistura de fluxos de ar.</p>
+        </div>
+        <div class="feature">
+          <h3>Ampla faixa de operação</h3>
+          <p>Temperaturas de -100 a 372 ºC e altitudes de até 4.000 metros.</p>
+        </div>
+        <div class="feature">
+          <h3><a href="https://github.com/evandromelo/grapsi_py">Código aberto</a></h3>
+          <p>O código-fonte em Python está disponível no <a href="https://github.com/evandromelo/grapsi_py">GitHub</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Versões</h2>
+      <div class="versions">
+        <article class="version">
+          <span class="card-tag">Recomendada</span>
+          <h3>GRAPSI 9</h3>
+          <p>Versão melhorada, com instalador próprio e sem necessidade de instalar BDE. Desenvolvida em Free Pascal / Lazarus.</p>
+          <a class="btn btn-primary" href="/downloads/GRAPSI_9.1_Setup.exe">Download</a>
+        </article>
+        <article class="version">
+          <span class="card-tag">Navegador</span>
+          <h3>GRAPSI WEB</h3>
+          <p>Roda no seu navegador, sem necessidade de instalação.</p>
+          <a class="btn btn-primary" href="/grapsi-web/">Acessar</a>
+          <h4 class="install-title">Uso sem internet</h4>
+          <p>Depois de instalado, o GRAPSI WEB também funciona sem conexão. Para instalar:</p>
+          <ol class="install-steps">
+            <li>Clique no ícone de instalação no fim da barra de endereço do navegador.</li>
+            <li>Confirme a pergunta sobre executar a instalação.</li>
+            <li>Escolha o local de instalação, se o navegador pedir.</li>
+          </ol>
+          <img
+            class="install-hint"
+            src="/img/instalar-grapsi-web.png"
+            alt="Ícone de instalação no final da barra de endereço do navegador"
+            loading="lazy"
+            decoding="async"
+          />
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container cta-row">
+      <div>
+        <h2 class="section-title">Artigos e código</h2>
+        <p>Publicações sobre o programa e o código-fonte completo para consulta.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-ghost" href="/grapsi-artigos">Leia mais</a>
+        <a class="btn btn-ghost" href="https://github.com/evandromelo/grapsi_py">Código no GitHub</a>
+      </div>
+    </div>
+  </section>
+</Base>
