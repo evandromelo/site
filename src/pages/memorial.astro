@@ -1,0 +1,259 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Currículo e Memorial · Evandro de Castro Melo"
+  description="Currículo e memorial do Prof. Evandro de Castro Melo, Engenharia Agrícola, UFV."
+>
+<style is:global>
+.cv { --ink:#1d2a26; --muted:#5b6b66; --accent:#1f4d3a; --soft:#eef4f1; --line:#d7e2dd; }.cv * { box-sizing: border-box; }.cv { margin:0; font-family: Arial, Helvetica, sans-serif; color:var(--ink); background:#fff; line-height:1.6; font-size:16px; }.cv header { background:var(--accent); color:#fff; padding:2.5rem 1.25rem 2rem; }.cv header h1 { margin:0 0 .25rem; font-size:2rem; font-weight:700; }.cv header p { margin:0; opacity:.92; }.cv nav { position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); z-index:10; }.cv nav ul { list-style:none; margin:0 auto; padding:.6rem 1rem; max-width:1000px; display:flex; flex-wrap:wrap; gap:.4rem 1rem; }.cv nav a { color:var(--accent); text-decoration:none; font-size:.92rem; font-weight:600; }.cv nav a:hover { text-decoration:underline; }.cv-main { max-width:1000px; margin:0 auto; padding:1.5rem 1.25rem 4rem; }.cv section { padding:1.5rem 0; border-bottom:1px solid var(--line); }.cv section:last-child { border-bottom:none; }.cv h2 { color:var(--accent); font-size:1.5rem; margin:0 0 1rem; }.cv h3 { font-size:1.05rem; color:var(--ink); margin:1.5rem 0 .5rem; }.cv p { margin:.5rem 0; }.cv ul.plain { padding-left:1.2rem; margin:.4rem 0; }.cv ul.plain li { margin:.25rem 0; }.cv .meta { color:var(--muted); font-size:.9rem; }.cv .tag { display:inline-block; background:#fff3cd; color:#6b4f00; font-size:.75rem; padding:.05rem .4rem; border-radius:3px; margin-left:.3rem; vertical-align:middle; }.cv .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:.75rem; margin:1rem 0; }.cv .stat { background:var(--soft); border-radius:6px; padding:.8rem; text-align:center; }.cv .stat strong { display:block; font-size:1.5rem; color:var(--accent); }.cv .stat span { font-size:.85rem; color:var(--muted); }.cv table { width:100%; border-collapse:collapse; font-size:.92rem; margin:.5rem 0 1rem; }.cv th, .cv td { text-align:left; padding:.5rem .55rem; border-bottom:1px solid var(--line); vertical-align:top; }.cv th { background:var(--soft); color:var(--accent); font-weight:700; }.cv td.ano { white-space:nowrap; width:4.5rem; }.cv td.ref { white-space:nowrap; }.cv td a { word-break:break-all; }.cv a { color:var(--accent); }.cv footer { color:var(--muted); font-size:.85rem; text-align:center; padding:2rem 1rem; border-top:1px solid var(--line); }
+  @media (max-width:640px) {.cv header h1 { font-size:1.5rem; }.cv table { font-size:.82rem; } }
+  @media print {.cv nav { display:none; }.cv header { background:none; color:#000; } }
+
+.cv nav { position: static; }
+
+</style>
+<div class="cv">
+<header>
+  <h1>Evandro de Castro Melo</h1>
+  <p>Prof. Dr. Ing. Agr. · Professor Titular · Universidade Federal de Viçosa (UFV)</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#identificacao">Identificação</a></li>
+    <li><a href="#formacao">Formação</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#ensino">Ensino</a></li>
+    <li><a href="#pesquisa">Pesquisa</a></li>
+    <li><a href="#publicacoes">Publicações</a></li>
+    <li><a href="#orientacoes">Orientações</a></li>
+    <li><a href="#extensao">Extensão</a></li>
+    <li><a href="#premios">Prêmios</a></li>
+    <li><a href="#editorial">Editorial</a></li>
+  </ul>
+</nav>
+
+<div class="cv-main">
+
+<section id="identificacao">
+  <h2>Identificação</h2>
+  <ul class="plain">
+    <li><strong>Nome:</strong> Evandro de Castro Melo</li>
+    <li><strong>Nascimento:</strong> 23/02/1959, Viçosa, MG</li>
+    <li><strong>Registro profissional:</strong> Engenheiro Agrícola, CREA 30.833/D</li>
+    <li><strong>Vínculo:</strong> Professor Titular, Departamento de Engenharia Agrícola, Universidade Federal de Viçosa (UFV), Viçosa, MG, Brasil, aposentado em 20/02/2020; colaborador no Programa de Pós-Graduação em Engenharia Agrícola</li>
+    <li><strong>E-mail institucional:</strong> evandro@ufv.br</li>
+    <li><strong>Site:</strong> <a href="https://evandro.eng.br">evandro.eng.br</a></li>
+    <li><strong>ORCID:</strong> <a href="https://orcid.org/0000-0002-1418-8345">0000-0002-1418-8345</a></li>
+    <li><strong>Google Acadêmico:</strong> <a href="https://scholar.google.com.br/citations?user=cDENdOsAAAAJ">perfil</a></li>
+    <li><strong>Scopus Author ID:</strong> 21742927400</li>
+    <li><strong>Currículo Lattes (CNPq):</strong> <a href="http://lattes.cnpq.br/2270068425571957">lattes.cnpq.br/2270068425571957</a></li>
+  </ul>
+
+  <h3>Biografia</h3>
+  <p>Professor Titular no Departamento de Engenharia Agrícola da Universidade Federal de Viçosa, em atividade desde 1982 e aposentado em 20/02/2020. Atua como pesquisador voluntário desde 2020.</p>
+  <p>Pioneiro nos estudos de secagem de plantas medicinais na UFV; fundou o Grupo de Pesquisa em Pré-processamento de Plantas Medicinais em 2000.</p>
+  <p>Desenvolvedor do GRAPSI (Gráfico Psicrométrico Digital, 1992), usado no ensino e na pesquisa no Brasil e na América Latina.</p>
+  <p>Membro fundador da Sociedade Brasileira de Agroinformática (SBIAgro), ex-secretário-tesoureiro; organizador do VII Congresso Brasileiro de Agroinformática (2009).</p>
+  <p>Representante brasileiro na RISSPA, Rede Ibero-Americana de Secagem Solar de Produtos Agroalimentares.</p>
+  <p>Coordenador de convênios institucionais entre a UFV e centros de pesquisa na Espanha e na Alemanha.</p>
+  <p>Orientação de mestrado e doutorado em Engenharia Agrícola. Ensino de graduação em Eletrotécnica, Eletrificação Rural, Secagem de Grãos, Engenharia de Armazenagem e Programação para Engenheiros.</p>
+</section>
+
+<section id="formacao">
+  <h2>Formação</h2>
+  <table>
+    <thead><tr><th>Período</th><th>Formação</th><th>Detalhes</th></tr></thead>
+    <tbody>
+      <tr><td class="ano">1977–1981</td><td>Graduação em Engenharia Agrícola, UFV</td><td>Monitor voluntário na área de Armazenamento, sob orientação do Prof. Tetuo Hara. Bolsista de iniciação científica no CENTREINAR, sob orientação do Dr. Gonzalo Roa.</td></tr>
+      <tr><td class="ano">1982–1987</td><td>Mestrado em Engenharia Agrícola, UFV</td><td>Área de Pré-processamento de Produtos Agrícolas. Orientador: Prof. Juarez de Souza e Silva. Dissertação: <em>Rendimento térmico de uma fornalha a lenha de fluxos descendentes</em> (1987).</td></tr>
+      <tr><td class="ano">1991–1995</td><td>Doutorado (Doctor Ingeniero Agrónomo), Universidad Politécnica de Madrid, Espanha</td><td>Orientador: Prof. Dr. Saturnino de La Plaza Pérez. Apoio CAPES. Tese: <em>Secadero experimental para el curado de tabaco Virginia en el valle del Tiétar: Determinación de parámetros para el ahorro energético del proceso</em>.</td></tr>
+      <tr><td class="ano">2004</td><td>Pós-doutorado, Universidad de Valladolid, Espanha (5 meses)</td><td>Projeto CAPES/MECD/Brasil/Espanha, como coordenador. Relatório: <em>Sistemas Automáticos de Control Avanzado Aplicados a Procesos de Secado de Plantas Medicinales</em>.</td></tr>
+      <tr><td class="ano">2011–2012</td><td>Pós-doutorado, Universitat Politècnica de València, Espanha (1 ano)</td><td>Grupo ASPA, sob coordenação do Prof. Dr. José Bon Corbín. Secagem de plantas medicinais com ultrassom.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="experiencia">
+  <h2>Experiência anterior e ingresso na UFV</h2>
+  <p>Antes de ingressar na UFV, atuou como professor de magistério de segundo grau no Colégio de Viçosa, de 1977 a 1982, e em cursinho pré-vestibular.</p>
+  <p>Aprovado em concurso público da UFV em junho de 1982 para Auxiliar de Ensino na área de Eletrificação Rural do Departamento de Engenharia Agrícola. Assumiu o cargo em 09/07/1982.</p>
+  <p>Em 2014, ao solicitar a promoção à classe de Professor Titular, já somava 32 anos de atuação como professor da UFV.</p>
+</section>
+
+<section id="ensino">
+  <h2>Atividades de ensino</h2>
+  <h3>Graduação</h3>
+  <ul class="plain">
+    <li>Eletrificação Rural (ENG 261 e ENG 264), Eletrotecnia Geral (CIV 230), Eletricidade (FIS 220) e Eletrotécnica (ENG 262), na área de Eletrificação Rural, entre 1982 e 1987.</li>
+    <li>Secagem e Armazenagem de Grãos (ENG 270 e ENG 370), na área de Armazenamento, entre 1987 e 1991, e novamente de 1996 a 1998.</li>
+    <li>Sistemas de Secagem e Armazenagem de Grãos (ENG 470), 1997–1998, e Sistemas de Secagem e Aeração de Grãos (ENG 470), em 2010.</li>
+    <li>Programação Aplicada à Agricultura (ENG 390), antiga Computação Aplicada à Engenharia Agrícola (ENG 590), lecionada desde 2001, com software livre (Free Pascal Lazarus e, atualmente, Scilab).</li>
+  </ul>
+  <h3>Pós-graduação</h3>
+  <ul class="plain">
+    <li>ENG 671 – Armazenagem e Processamento de Produtos Vegetais, desde 1998.</li>
+    <li>ENG 691 – Algoritmos Aplicados a Processos Agrícolas, desde 2003, com Scilab.</li>
+    <li>ENG 651 – Ventilação em Instalações Rurais, de 1999 a 2006.</li>
+  </ul>
+</section>
+
+<section id="pesquisa">
+  <h2>Pesquisa</h2>
+  <p>Linhas de pesquisa desenvolvidas ao longo da carreira: (1) pós-colheita de grãos; (2) pós-colheita de plantas medicinais, aromáticas e condimentares; (3) agroinformática. As linhas 1 e 2 diferem apenas pelo produto estudado, com foco na secagem e no armazenamento para maximizar a qualidade final com menor consumo de energia.</p>
+  <h3>Áreas de atuação</h3>
+  <ul class="plain">
+    <li>Secagem e armazenamento de produtos agrícolas, com foco em plantas medicinais, aromáticas e condimentares desde 2000.</li>
+    <li>Cannabis medicinal: secagem e qualidade do material.</li>
+    <li>Óleos essenciais: efeito da temperatura e da velocidade do ar de secagem na composição química.</li>
+    <li>Secagem de café e processamento pós-colheita.</li>
+    <li>Armazenamento de grãos e simulação de silos.</li>
+    <li>Propriedades dielétricas e determinação do teor de umidade.</li>
+    <li>Ferramentas computacionais: GRAPSI, para propriedades psicrométricas do ar (<a href="https://grapsi-web.evandro.eng.br">versão web</a>).</li>
+    <li>Ensino de Python para análise de dados em engenharia agrícola.</li>
+  </ul>
+  <h3>Projetos e linhas atuais</h3>
+  <ul class="plain">
+    <li>Secagem de plantas medicinais e cannabis medicinal, com controle de temperatura e velocidade do ar.</li>
+    <li>Secadores de túnel com carrinhos de bandejas para plantas medicinais.</li>
+    <li>GRAPSI: programa para propriedades psicrométricas do ar.</li>
+    <li>Ensino de Python para análise de dados assistida por IA, para pós-graduandos da UFV.</li>
+  </ul>
+  <p class="meta">Período e agência de fomento de cada projeto: a confirmar.</p>
+</section>
+
+<section id="publicacoes">
+  <h2>Publicações</h2>
+  <p class="meta">Artigos e trabalhos em periódicos, do mais recente ao mais antigo. Os números entre parênteses são citações no Google Acadêmico.</p>
+  <table>
+    <thead><tr><th>Ano</th><th>Título</th><th>DOI ou Link</th></tr></thead>
+    <tbody>
+      <tr><td class="ano">2026</td><td>Effectiveness of Storing Medicinal Plant Leaves Under Modified Atmosphere on the Physicochemical Stability and Essential Oil Composition Over Time</td><td><a href="https://doi.org/10.1002/nzc2.70066">doi.org/10.1002/nzc2.70066</a></td></tr>
+      <tr><td class="ano">2026</td><td>Coffee husks as a raw material for tea production: potential and challenges</td><td><a href="https://doi.org/10.1007/s11694-026-04507-3">doi.org/10.1007/s11694-026-04507-3</a></td></tr>
+      <tr><td class="ano">2026</td><td>Drying Kinetics, Thermodynamic Properties and Volatile Preservation of Coffee Husks from Organic and Conventional Production Systems</td><td><a href="https://doi.org/10.3390/pr14162582">doi.org/10.3390/pr14162582</a></td></tr>
+      <tr><td class="ano">2025</td><td>Influência da secagem com pré-tratamento de ultrassom combinando com etanol na qualidade do óleo essencial dos frutos de Schinus terebinthifolius Raddi</td><td><a href="https://locus.ufv.br/server/api/core/bitstreams/ad7dd481-13c0-4e40-91eb-ece72630b398/content">locus.ufv.br</a></td></tr>
+      <tr><td class="ano">2024</td><td>Literature review: use of ultrasound and ethanol as pre-treatment in the drying of vegetable products with bioactive compounds</td><td><a href="https://doi.org/10.54033/cadpedv21n3-030">10.54033/cadpedv21n3-030</a></td></tr>
+      <tr><td class="ano">2024</td><td>The modeling and simulation of a smoke-free firewood furnace designed for indirect heating adapted to mixing heating configuration</td><td><a href="https://doi.org/10.34188/bjaerv7n2-013">doi.org/10.34188/bjaerv7n2-013</a></td></tr>
+      <tr><td class="ano">2022</td><td>Packaging and storage of medicinal plants</td><td><a href="https://doi.org/10.33448/rsd-v11i7.24813">doi.org/10.33448/rsd-v11i7.24813</a></td></tr>
+      <tr><td class="ano">2020</td><td>Chemical composition of Lippia origanoides Kunth and Ocimum gratissimum L. essential oils stored at -20 °C</td><td><a href="https://doi.org/10.1016/j.indcrop.2020.112485">doi.org/10.1016/j.indcrop.2020.112485</a></td></tr>
+      <tr><td class="ano">2016</td><td>Kinetics of mass loss of Arabica coffee during roasting process</td><td><a href="https://doi.org/10.1590/1809-4430-Eng.Agric.v36n2p300-308/2016">doi.org/10.1590/1809-4430-Eng.Agric.v36n2p300-308/2016</a></td></tr>
+      <tr><td class="ano">2015</td><td>Resistance to forced airflow through layers of composting organic material</td><td><a href="https://repositorioslatinoamericanos.uchile.cl/handle/2250/8948516">repositorioslatinoamericanos.uchile.cl</a></td></tr>
+      <tr><td class="ano">2014</td><td>Management of surface drying temperature to increase antioxidant capacity of thyme leaf extracts (Thymus vulgaris L.)</td><td><a href="https://doi.org/10.1080/07373937.2014.917094">doi.org/10.1080/07373937.2014.917094</a></td></tr>
+      <tr><td class="ano">2014</td><td>Evaluation of electrical conductivity as a quality parameter of lemongrass leaves submitted to drying process</td><td><a href="https://doi.org/10.1080/07373937.2013.879593">doi.org/10.1080/07373937.2013.879593</a></td></tr>
+      <tr><td class="ano">2014</td><td>Influence of plant age on the content and composition of essential oil of Cymbopogon citratus (DC.) Stapf</td><td><a href="https://doi.org/10.5897/JMPR2013.5549">doi.org/10.5897/JMPR2013.5549</a></td></tr>
+      <tr><td class="ano">2014</td><td>Energy balance in the production of mountain coffee</td><td><a href="https://doi.org/10.1016/j.rser.2014.07.133">doi.org/10.1016/j.rser.2014.07.133</a></td></tr>
+      <tr><td class="ano">2013</td><td>Optimization of the antioxidant capacity of thyme extracts: management of the convective drying process assisted by power ultrasound</td><td><a href="https://doi.org/10.1016/j.jfoodeng.2013.07.016">doi.org/10.1016/j.jfoodeng.2013.07.016</a></td></tr>
+      <tr><td class="ano">2012</td><td>Determinação da influência da variação de açúcar redutor e não redutor na qualidade da bebida do café com utilização de rede neural artificial</td><td><a href="https://doi.org/10.1590/S0100-69162012000200015">doi.org/10.1590/S0100-69162012000200015</a></td></tr>
+      <tr><td class="ano">2011</td><td>Influence of drying process on the quality of medicinal plants: a review (288 citações)</td><td><a href="https://doi.org/10.5897/JMPRx11.001">doi.org/10.5897/JMPRx11.001</a></td></tr>
+      <tr><td class="ano">2011</td><td>Efeito da granulometria e da embalagem na sorção de água pelo café torrado e moído</td><td><a href="https://locus.ufv.br/items/0d2ebbad-487e-4a09-87b0-be2ddf6a60ff">locus.ufv.br</a></td></tr>
+      <tr><td class="ano">2010</td><td>Armazenamento de café beneficiado em embalagens herméticas com injeção de CO2</td><td>Tese: <a href="https://sbicafe.ufv.br/server/api/core/bitstreams/cf1672aa-8b9f-48a1-9faf-e03da2d5a366/content">sbicafe.ufv.br</a></td></tr>
+      <tr><td class="ano">2009</td><td>Secagem combinada de café cereja descascado</td><td><a href="https://periodicos.ufv.br/reveng/article/view/40">periodicos.ufv.br</a></td></tr>
+      <tr><td class="ano">2008</td><td>Evaluation of the chemical composition of Brazilian commercial Cymbopogon citratus (DC.) Stapf samples (208 citações)</td><td><a href="https://doi.org/10.3390/molecules13081864">doi.org/10.3390/molecules13081864</a></td></tr>
+      <tr><td class="ano">2008</td><td>Aeration strategy for controlling grain storage based on simulation and on real data acquisition</td><td><a href="https://doi.org/10.1016/j.compag.2008.02.002">doi.org/10.1016/j.compag.2008.02.002</a></td></tr>
+      <tr><td class="ano">2006</td><td>Aeration simulation of stored grain under variable air ambient conditions</td><td><a href="https://doi.org/10.1016/j.postharvbio.2006.05.007">doi.org/10.1016/j.postharvbio.2006.05.007</a></td></tr>
+      <tr><td class="ano">2006</td><td>Technical and operational modifications to a rotary drier for drying coffee (Coffea arabica L.)</td><td><a href="https://www.cabidigitallibrary.org/action/doSearch?do=Revista+Brasileira+de+Armazenamento">Revista Brasileira de Armazenamento</a>, 2006, No. Especial 9, 1-11, ref. 10 - Special Issue: Coffee</td></tr>
+      <tr><td class="ano">2005</td><td>Boas práticas para produzir café com qualidade <span class="tag">a confirmar</span></td><td>a confirmar</td></tr>
+      <tr><td class="ano">2004</td><td>GRAPSI: programa computacional para o cálculo das propriedades psicrométricas do ar</td><td><a href="https://onedrive.live.com/?id=%2Fpersonal%2F886a4e0f05d88a2f%2FDocuments%2F02%5FAcademico%2FSites%5FEvandro%2Fevandro%2Eeng%2Ebr%2Ftextos%2F2004%2DMelo%2DGrapsi%2Epdf&listurl=%2Fpersonal%2F886a4e0f05d88a2f%2FDocuments&ithint=file%2Cpdf&e=35yHGi&migratedtospo=true&parent=%2Fpersonal%2F886a4e0f05d88a2f%2FDocuments%2F02%5FAcademico%2FSites%5FEvandro%2Fevandro%2Eeng%2Ebr%2Ftextos&redeem=aHR0cHM6Ly8xZHJ2Lm1zL2IvcyFBaS1LMkFVUFRtcUlpOFp0MjhHQmVlRUtzSjFncVE%5FZT0zNXlIR2k&ga=1">2004-Melo-Grapsi.pdf</a></td></tr>
+      <tr><td class="ano">2003</td><td>Avaliação de duas centrífugas para remoção da água superficial do café</td><td>Tese: <a href="http://www.locus.ufv.br/handle/123456789/9602">locus.ufv.br</a></td></tr>
+      <tr><td class="ano">2002</td><td>PH-postharvest technology: dielectric properties of common bean (88 citações)</td><td><a href="https://agris.fao.org/search/ar/records/65df2564b766d82b18005204">agris.fao.org</a></td></tr>
+      <tr><td class="ano">2001</td><td>PH-postharvest technology: dielectric properties of parchment coffee (99 citações)</td><td><a href="https://doi.org/10.1006/jaer.2000.0689">doi.org/10.1006/jaer.2000.0689</a></td></tr>
+      <tr><td class="ano">2001</td><td>Projeto, construção e avaliação de um secador de fluxos (concorrentes/contracorrentes) para secagem de café</td><td><a href="https://sbicafe.ufv.br/server/api/core/bitstreams/92f814e8-6fdd-4b65-9e33-a0aa7d0aff4b/content">sbicafe.ufv.br</a></td></tr>
+      <tr><td class="ano">2000</td><td>Eficiência da secagem de café (Coffea arabica L.) em secador de camada fixa vertical com revolvimento mecânico</td><td><a href="https://sbicafe.ufv.br/server/api/core/bitstreams/f921f79b-b907-41a0-8bef-15685cacd836/content">sbicafe.ufv.br</a></td></tr>
+      <tr><td class="ano">2000</td><td>Avaliação das diferenças de teor de umidade e temperatura nas câmaras de secagem de um secador de camada fixa vertical com revolvimento mecânico durante a secagem de café</td><td><a href="https://sbicafe.ufv.br/server/api/core/bitstreams/f921f79b-b907-41a0-8bef-15685cacd836/content">sbicafe.ufv.br</a></td></tr>
+      <tr><td class="ano">2000</td><td>Aspectos energéticos de um sistema combinando altas e baixas temperaturas para secagem de café despolpado</td><td><a href="https://sbicafe.ufv.br/server/api/core/bitstreams/5b110c26-cb42-41d8-b94f-3a0c8e7c1456/content">sbicafe.ufv.br</a></td></tr>
+      <tr><td class="ano">1999</td><td>Performance assessment of a combination high-temperature ambient-air drying system for washed coffee</td><td><a href="https://www.cabidigitallibrary.org/action/doSearch?do=Engenharia+Agr%C3%ADcola">Engenharia Agrícola</a>, 1999, Vol. 18, No. 4, 110-122 ref. 10</td></tr>
+      <tr><td class="ano">1999</td><td>Desenvolvimento e análise de um protótipo de secador de camada fixa para café (Coffea arabica L.) com sistema mecânico</td><td>Tese: <a href="https://sbicafe.ufv.br/server/api/core/bitstreams/abaacb1d-de51-48f8-8e65-27bec3f7d530/content">sbicafe.ufv.br</a></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="orientacoes">
+  <h2>Orientações concluídas</h2>
+  <p>Orientei 31 teses concluídas, de 2000 a 2025, em ordem decrescente de ano. Títulos no original.</p>
+  <table>
+    <thead><tr><th>Ano</th><th>Título</th><th>Autor(a)</th></tr></thead>
+    <tbody>
+      <tr><td class="ano">2025</td><td>Influência da secagem com pré-tratamento de ultrassom combinando com etanol na qualidade do óleo essencial dos frutos de Schinus terebinthifolius Raddi</td><td>Caroline Fernanda Albuquerque</td></tr>
+      <tr><td class="ano">2024</td><td>Cinética de secagem e rendimento de óleo essencial de Plectranthus ornatus</td><td>Carolina Rosa Martins Mendes Tavares</td></tr>
+      <tr><td class="ano">2024</td><td>Efeito da temperatura do ar de secagem no rendimento do óleo essencial de Lantana camara</td><td>Patricya Lorenna de Brito Rodrigues</td></tr>
+      <tr><td class="ano">2024</td><td>Efeito do pré-tratamento com ultrassom associado à secagem na qualidade do óleo essencial de Cyperus rotundus e na eficácia antimicrobiana da formulação elaborada</td><td>Tatiany Ciriaco Ribeiro</td></tr>
+      <tr><td class="ano">2021</td><td>Secagem intermitente de Lippia origanoides: influência do processo na qualidade do extrato</td><td>Caroline Fernanda Albuquerque</td></tr>
+      <tr><td class="ano">2020</td><td>Secagem intermitente de Lippia origanoides H.B.K. e Schinus terebinthifolius Raddi: influência na secagem e nos parâmetros de qualidade</td><td>Naiara Cristina Zotti Sperotto</td></tr>
+      <tr><td class="ano">2019</td><td>Atmosfera modificada na conservação pós-colheita de Lippia origanoides Kunth. e Ocimum gratissimum L. ao longo do armazenamento</td><td>Cristiane Fernandes Lisboa</td></tr>
+      <tr><td class="ano">2019</td><td>Desenvolvimento e Avaliação de Fonte de Aquecimento Aplicada à Secagem Intermitente de Plantas Medicinais</td><td>Diego Augusto Gonzaga</td></tr>
+      <tr><td class="ano">2019</td><td>Produção de café em pergaminho oriundo de frutos verdes após armazenamento em água</td><td>Ana Paula de Freitas Coelho</td></tr>
+      <tr><td class="ano">2019</td><td>Secagem de folhas de Passiflora setacea com pré-tratamento de ultrassom</td><td>Mariane Borges Rodrigues de Ávila</td></tr>
+      <tr><td class="ano">2019</td><td>Influência da temperatura do ar de secagem e da fragmentação dos frutos no rendimento de óleo essencial de pimenta-rosa</td><td>Julia Lopes Governici</td></tr>
+      <tr><td class="ano">2018</td><td>Efeito da aplicação de diferentes relações de intermitência na secagem das folhas de Ocimum gratissimum L.</td><td>Raiane Andreza de Souza</td></tr>
+      <tr><td class="ano">2018</td><td>Secagem de Frutos de Macaúba em função da Temperatura do Ar</td><td>Melina Guimarães Gonçalves</td></tr>
+      <tr><td class="ano">2017</td><td>Avaliação do teor e qualidade do óleo essencial de Cordia verbenaceae submetida a processos de secagem e armazenagem</td><td>Juliana Maria de Oliveira</td></tr>
+      <tr><td class="ano">2016</td><td>Secagem de Varronia curassavica, Lippia origanoides e Ocimum gratissimum com bomba de calor utilizando banho de ultrassom como pré-tratamento</td><td>Naiara Cristina Zotti Sperotto</td></tr>
+      <tr><td class="ano">2016</td><td>Influência do pré-tratamento com ultrassom na quantidade e qualidade do óleo essencial de Lippia origanoides Kunth. e Ocimum gratissimum L.</td><td>Michelle Izolina Lopes de Souza</td></tr>
+      <tr><td class="ano">2015</td><td>Controle multivariável utilizando plataforma Arduino para secador de plantas medicinais e software de aquisição de dados</td><td>Diego Augusto Gonzaga</td></tr>
+      <tr><td class="ano">2015</td><td>Influência do pré-tratamento de ultrassom na secagem e armazenamento de plantas medicinais</td><td>Ana Cláudia Vieira Lelis</td></tr>
+      <tr><td class="ano">2014</td><td>Influencia de la temperatura del Aire de Secado en el Contenido y Composición de Aceite Esencial de Cordia verbenácea</td><td>Adrián Santiago Bermeo Orellana</td></tr>
+      <tr><td class="ano">2011</td><td>Avaliação do teor e da composição do óleo essencial de Cymbopogon citratus e Thymus vulgaris submetidos a processos de secagem e armazenamento</td><td>Ronicelly Pereira da Rocha</td></tr>
+      <tr><td class="ano">2010</td><td>Desenvolvimento de um sistema de controle automático para condicionamento de ar de secagem</td><td>José Vitor Nicacio</td></tr>
+      <tr><td class="ano">2010</td><td>Avaliação de uma fábrica de ração para aves: instalações, processos e produto final</td><td>Paulo Carteri Coradi</td></tr>
+      <tr><td class="ano">2009</td><td>Controle da temperatura e velocidade do ar de secagem em um secador de plantas medicinais</td><td>Mauro de Oliveira Prates</td></tr>
+      <tr><td class="ano">2009</td><td>Redes neurais artificiais: nova abordagem para identificação da qualidade da bebida do café arábica utilizando-se resultados de análises químicas</td><td>José Américo Trivellato Messias</td></tr>
+      <tr><td class="ano">2008</td><td>Influência da Temperatura do Ar de Secagem do Teor e na Composição Química do Óleo Essencial de Melaleuca alternifolia Cheel</td><td>Diana Rodrigues Henriques Lemos</td></tr>
+      <tr><td class="ano">2006</td><td>Influência do processo de secagem na quantidade e qualidade dos princípios ativos de camomila e calêndula</td><td>Ana Paula Martinazzo</td></tr>
+      <tr><td class="ano">2006</td><td>Secagem, armazenamento e qualidade de folhas de Cymbopogon citratus (D.C.) Stapf</td><td>Ana Paula Martinazzo</td></tr>
+      <tr><td class="ano">2005</td><td>Efeito da temperatura do ar e do tempo de espera para a secagem nos princípios ativos de erva-cidreira</td><td>Fabrizio da Fonseca Barbosa</td></tr>
+      <tr><td class="ano">2004</td><td>Efeito da temperatura do ar no teor e na composição dos óleos essenciais de Guaco e Hortelã-Comum</td><td>Lauri Lorenço Radüz</td></tr>
+      <tr><td class="ano">2002</td><td>Avaliação do processo de secagem e produção de óleo essencial de guaco (Bolsa de Iniciação Científica/FAPEMIG)</td><td>Ronicelly Pereira da Rocha</td></tr>
+      <tr><td class="ano">2000</td><td>Influência da temperatura e da velocidade do ar de secagem no teor e composição química do óleo essencial de capim-limão</td><td>Paula Melo Martins</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="extensao">
+  <h2>Extensão e cooperação</h2>
+  <ul class="plain">
+    <li>Coordenador, desde 1988, do convênio entre a UFV e a Universidad Pública de Navarra, em Pamplona, Espanha, com intercâmbio de estudantes.</li>
+    <li>Convênio com o Institut für Agrartechnik in den Tropen und Subtropen da Universität Hohenheim, Stuttgart, Alemanha, assinado em 1998.</li>
+    <li>Convênio entre a UFV e a Universidad de Valladolid, resultante de projeto CAPES/MECD aprovado em 2004, para intercâmbio de professores e estudantes de pós-graduação.</li>
+    <li>Representante do Brasil na RISSPA, Rede Ibero-Americana de Secagem Solar de Produtos Agroalimentares, a partir de 2006.</li>
+    <li>Sócio da Sociedade Brasileira de Agroinformática (SBIAgro), da qual foi secretário-tesoureiro no biênio 1996–1998. Organizador do VII Congresso Brasileiro de Agroinformática, na UFV, em 2009.</li>
+    <li>Consultoria a empresas da área de plantas medicinais, com orientação sobre secagem conforme o tipo de planta.</li>
+  </ul>
+</section>
+
+<section id="premios">
+  <h2>Prêmios e títulos</h2>
+  <ul class="plain">
+    <li><strong>2007:</strong> Prêmio Engenharia de Pós-Graduação, melhor tese de doutorado na área de Tecnologia de Pós-Colheita, recebido pela tese de Ana Paula Martinazzo, orientada pelo Prof. Evandro de Castro Melo (defendida em 25/08/2006).</li>
+  </ul>
+</section>
+
+<section id="editorial">
+  <h2>Atividades editoriais e de revisão</h2>
+  <ul class="plain">
+    <li>Revisor de periódicos científicos nacionais e internacionais.</li>
+    <li>Organizador, com o Prof. Goneli, da edição especial <em>"Food Drying Technology and Its Effect on Food Quality"</em> na revista <em>Foods</em> (MDPI).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Indicadores bibliométricos</h2>
+  <p class="meta">Dados do perfil do Google Acadêmico, consultado em 25/11/2026.</p>
+  <div class="stats">
+    <div class="stat"><strong>2.145</strong><span>citações (total)</span></div>
+    <div class="stat"><strong>24</strong><span>índice h (total)</span></div>
+    <div class="stat"><strong>47</strong><span>índice i10 (total)</span></div>
+    <div class="stat"><strong>704</strong><span>citações desde 2021</span></div>
+    <div class="stat"><strong>11</strong><span>índice h desde 2021</span></div>
+    <div class="stat"><strong>15</strong><span>índice i10 desde 2021</span></div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  Evandro de Castro Melo · evandro@ufv.br · Última atualização dos dados: 26/11/2026
+</footer>
+</div>
+</Base>
