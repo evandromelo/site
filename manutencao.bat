@@ -37,7 +37,7 @@ if errorlevel 1 goto erro
 
 echo.
 echo CONCLUIDO. O Cloudflare publica a nova versao sozinho.
-echo Confira em dash.cloudflare.com > Workers and Pages > site > Deployments.
+echo Confira em dash.cloudflare.com - Workers and Pages - site - Deployments.
 goto fim
 
 :erro
