@@ -143,6 +143,12 @@ p { margin: 0 0 1rem; }
 .section { padding: clamp(3rem, 6vw, 5rem) 0; }
 .section-alt { background: var(--alt); }
 .section-title { margin-bottom: 2rem; }
+.title-row { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.title-row .section-title { margin-bottom: 0; }
+.title-shot {
+  width: min(320px, 100%); height: auto; border-radius: 12px;
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+}
 
 .about {
   max-width: 46rem; font-size: 1.1rem; color: var(--muted);
