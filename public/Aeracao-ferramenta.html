@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aeração — Evandro de Castro Melo</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1d2a22;--mut:#5b6b60;--acc:#2f7d4f;--acc2:#e7f2ea;--ok:#2f7d4f;--warn:#b7791f;--bad:#b83b3b;--line:#d9dfd9}
+@media (prefers-color-scheme:dark){:root{--bg:#141a16;--card:#1d2620;--ink:#e6efe8;--mut:#9fb3a5;--acc:#6cc08b;--acc2:#23352a;--ok:#6cc08b;--warn:#e0b05a;--bad:#ef7a7a;--line:#33413a}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{padding:20px 16px 8px;max-width:1100px;margin:auto}
+h1{font-size:1.5rem;margin:0 0 4px}
+h2{font-size:1.2rem;margin:0 0 10px}
+h3{font-size:1rem;margin:14px 0 6px}
+p.sub{color:var(--mut);margin:0}
+nav{display:flex;flex-wrap:wrap;gap:6px;max-width:1100px;margin:12px auto 0;padding:0 16px}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:.9rem}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{max-width:1100px;margin:16px auto;padding:0 16px 40px}
+section{display:none}
+section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:4px}
+input,select,textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:140px;font-family:ui-monospace,Consolas,monospace;font-size:.8rem}
+button.btn{background:var(--acc);color:#fff;border:0;padding:9px 14px;border-radius:8px;cursor:pointer;font:inherit}
+button.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.res{margin-top:12px;padding:12px;border-radius:10px;border-left:6px solid var(--mut);background:var(--acc2)}
+.res.ok{border-color:var(--ok)}.res.warn{border-color:var(--warn)}.res.bad{border-color:var(--bad)}
+.kpi{font-size:1.25rem;font-weight:600}
+.tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:999px;background:var(--acc2);color:var(--acc);margin-left:6px}
+.warnbox{border:1px solid var(--warn);background:transparent;border-radius:10px;padding:10px 12px;font-size:.9rem;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+td input{padding:5px;font-size:.85rem}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line)}
+.chk input{width:auto;margin-top:4px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;padding:8px 0 8px 36px;position:relative;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;line-height:24px;font-size:.8rem}
+.muted{color:var(--mut);font-size:.85rem}
+.tablewrap{overflow-x:auto}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.85rem}
+footer{max-width:1100px;margin:auto;padding:0 16px 30px;color:var(--mut);font-size:.8rem}
+
+.sitenav{background:var(--card);border-bottom:1px solid var(--line)}
+.sitenav ul{list-style:none;margin:0 auto;padding:14px 16px;max-width:1100px;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}
+.sitenav a{color:var(--mut);text-decoration:none;font-size:.95rem;font-weight:500}
+.sitenav a:hover{color:var(--acc)}
+.sitenav a.on{color:var(--acc);font-weight:700}
+</style>
+</head>
+<body>
+<div class="sitenav"><ul>
+  <li><a href="https://evandro.eng.br/">Início</a></li>
+  <li><a href="https://evandro.eng.br/grapsi">Grapsi</a></li>
+  <li><a href="https://evandro.eng.br/publicacoes">Publicações</a></li>
+  <li><a href="https://evandro.eng.br/plantas-medicinais">Plantas Medicinais</a></li>
+  <li><a class="on" href="https://evandro.eng.br/Aeracao.html">Aeração</a></li>
+</ul></div>
+<header>
+  <h1>Aeração de grãos: operação, controle e registro de dados</h1>
+  <p class="sub">Ferramenta de apoio técnico com base no Capítulo 7 de Noyes &amp; Navarro (2002).</p>
+</header>
+<nav>
+  <button class="on" data-t="inicio">Início</button>
+  <button data-t="triagem">Triagem da aeração</button>
+  <button data-t="equilibrio">Equilíbrio do grão</button>
+  <button data-t="ventilador">Ventilador e energia</button>
+  <button data-t="registro">Registro de dados</button>
+  <button data-t="checklist">Checklist operacional</button>
+  <button data-t="controle">Controladores</button>
+  <button data-t="ref">Referências</button>
+</nav>
+<main>
+
+<section id="inicio" class="on">
+  <div class="warnbox"><strong>Aviso:</strong> as ferramentas desta página fazem triagem inicial e estimativas simplificadas. Elas não substituem o cálculo de equilíbrio do grão (ERH/EMC), o programa de dimensionamento AERO, nem o julgamento técnico do responsável pela armazenagem.</div>
+  <div class="card">
+    <h2>Como usar este site</h2>
+    <ol class="steps">
+      <li><strong>Triagem:</strong> informe as condições do ar ambiente e da massa de grãos para saber se a aeração é recomendável naquele momento.</li>
+      <li><strong>Ventilador:</strong> estime o aquecimento do ar por compressão e a energia consumida pelo sistema.</li>
+      <li><strong>Registro:</strong> anote as leituras de campo (temperaturas, umidades, horas de ventilação) e copie os dados em CSV para planilha.</li>
+      <li><strong>Checklist:</strong> acompanhe as verificações de operação e marque o que já foi feito. O progresso fica salvo neste navegador.</li>
+      <li><strong>Controladores:</strong> compare os tipos de controle e escolha o adequado ao clima e ao objetivo.</li>
+    </ol>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Objetivo principal da aeração</h3><p class="muted">Resfriar o grão de forma uniforme e manter a qualidade, controlando insetos, fungos e migração de umidade. A aeração é ajustada para aproveitar o clima favorável, não para ventilar continuamente.</p></div>
+    <div class="card"><h3>Risco mais comum</h3><p class="muted">Ventilar com ar mais úmido do que o grão pode umedecer a camada superficial, favorecer mofo e crostas, e causar migração de umidade. Os ajustes em excesso (limites muito restritos) também reduzem o tempo útil de ventilação.</p></div>
+  </div>
+</section>
+
+<section id="triagem">
+  <div class="card">
+    <h2>Triagem da aeração</h2>
+    <p class="muted">Informe as condições atuais. A ferramenta calcula a temperatura de bulbo úmido e o ponto de orvalho do ar, e compara com a temperatura do grão.</p>
+    <div class="grid">
+      <div><label>Temperatura do ar ambiente (°C)</label><input id="tar" type="number" step="0.1" value="18"></div>
+      <div><label>Umidade relativa do ar (%)</label><input id="ur" type="number" step="1" min="5" max="100" value="70"></div>
+      <div><label>Temperatura média do grão (°C)</label><input id="tg" type="number" step="0.1" value="26"></div>
+      <div><label>Aumento de temperatura do ar pelo ventilador (°C)</label><input id="dtf" type="number" step="0.1" value="0" readonly></div>
+    </div>
+    <p class="muted">O aumento pelo ventilador é calculado na aba Ventilador e energia (use o valor de lá, se aplicável).</p>
+    <button class="btn" id="btnTri">Avaliar condição</button>
+    <div id="triRes"></div>
+  </div>
+  <div class="card">
+    <h3>Regras de referência usadas</h3>
+    <ul class="muted">
+      <li>Regra prática do texto: em aeração noturna de climas subtropicais, operar somente quando a temperatura do ar ambiente estiver de 6 a 8 °C abaixo da temperatura média do grão.</li>
+      <li>O ar não deve ter ponto de orvalho acima da temperatura do grão, pois isso favorece a condensação de umidade na massa de grãos (verificação simplificada desta ferramenta).</li>
+      <li>O ventilador de pressão aquece o ar; esse aquecimento é somado à temperatura do ar antes da comparação.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="equilibrio">
+  <div class="card">
+    <h2>Equilíbrio do grão (EMC / ERH)</h2>
+    <p class="muted">Modelos aprovados pela ASAE, com constantes do livro Noyes &amp; Navarro (2002), Tabelas 4.1 e 4.2: Chung-Pfost (Eq. 4.21 e 4.22) e Henderson modificado (Eq. 4.23 e 4.24). W é em base seca fracionária (kg/kg).</p>
+    <div class="grid">
+      <div><label>Grão</label><select id="eqGrao"></select></div>
+      <div><label>Temperatura do grão (°C)</label><input id="eqT" type="number" step="0.1" value="25"></div>
+      <div><label>Tipo de valor do ar</label>
+        <select id="eqTipo"><option value="ur">Umidade relativa (%)</option><option value="w">Umidade absoluta (g/kg)</option></select></div>
+      <div><label id="eqValLbl">Umidade relativa do ar (%)</label><input id="eqVal" type="number" step="0.1" value="70.8"></div>
+      <div><label>Pressão atmosférica (Pa)</label><input id="eqP" type="number" step="1" value="101325"></div>
+      <div><label>Teor de umidade do grão, base úmida (%)</label><input id="eqMu" type="number" step="0.1" value="14"></div>
+    </div>
+    <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px">
+      <button class="btn" id="btnEmc">Calcular teor de umidade de equilíbrio</button>
+      <button class="btn sec" id="btnErh">Calcular UR de equilíbrio</button>
+      <button class="btn sec" id="btnTeste">Testar com o Exemplo 4.1</button>
+    </div>
+    <div id="eqRes"></div>
+  </div>
+  <div class="card">
+    <h3>Limites e cuidados</h3>
+    <ul class="muted">
+      <li>Os modelos têm faixa de validade própria, que o livro não detalha nesta seção. Não extrapole sem conferir os dados de origem.</li>
+      <li>Chung-Pfost: r = exp[−A/(T+C)·exp(−B·W)]. Henderson: r = 1 − exp[−K(T+C)(100·W)^N]. Em ambos, r é a fração de UR de equilíbrio.</li>
+      <li>Pressão de vapor de saturação (Eq. 4.16): p_s = 6,0×10²⁵/T⁵ · exp(−6800/T), com T em kelvin. Umidade absoluta: p_w = w·p_atm/(0,622 + w), com w em kg/kg.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="ventilador">
+  <div class="card">
+    <h2>Aquecimento do ar pelo ventilador</h2>
+    <p class="muted">Equação 7.21: ΔT = pressão estática (kPa) ÷ (ρ × c × ε), com ρ em kg/m³ e c em kJ/(kg·°C).</p>
+    <div class="grid">
+      <div><label>Pressão estática (kPa)</label><input id="pe" type="number" step="0.1" value="2.5"></div>
+      <div><label>Densidade do ar ρ (kg/m³)</label><input id="rho" type="number" step="0.01" value="1.2"></div>
+      <div><label>Calor específico c (kJ/kg·°C)</label><input id="cp" type="number" step="0.01" value="1.0"></div>
+      <div><label>Eficiência total ε (decimal)</label><input id="eff" type="number" step="0.01" value="0.60"></div>
+    </div>
+    <button class="btn" id="btnFan">Calcular aquecimento</button>
+    <div id="fanRes"></div>
+  </div>
+  <div class="card">
+    <h2>Energia do sistema de aeração</h2>
+    <p class="muted">Potência ≈ vazão (m³/s) × pressão (kPa) ÷ ε. Resultado em kW, kWh por tonelada e kWh total. Estimativa simplificada.</p>
+    <div class="grid">
+      <div><label>Massa de grãos (t)</label><input id="mas" type="number" step="1" value="1000"></div>
+      <div><label>Vazão específica (m³/h por t)</label><input id="vaz" type="number" step="0.1" value="6"></div>
+      <div><label>Horas de ventilação</label><input id="hrs" type="number" step="1" value="200"></div>
+      <div><label>Densidade aparente do grão (t/m³)</label><input id="dap" type="number" step="0.01" value="0.80"></div>
+    </div>
+    <h3>Conversão de vazão</h3>
+    <p class="muted">Referência do texto: 0,1 cfm/bu corresponde a cerca de 6 (m³/h)/t. Informe a vazão em cfm/bu para converter:</p>
+    <div class="grid">
+      <div><label>Vazão (cfm/bu)</label><input id="cfm" type="number" step="0.01" value="0.10"></div>
+      <div><label>Equivalente (m³/h por t)</label><input id="cfmo" type="text" readonly></div>
+    </div>
+    <button class="btn" id="btnEn">Calcular energia</button>
+    <div id="enRes"></div>
+  </div>
+</section>
+
+<section id="registro">
+  <div class="card">
+    <h2>Registro de dados de campo</h2>
+    <p class="muted">Preencha uma linha a cada leitura. O registro fica salvo neste navegador. Para levar os dados para uma planilha, use “Copiar CSV” e cole em um arquivo de texto ou no Excel.</p>
+    <div class="grid" style="margin-bottom:10px">
+      <div><label>Limite de alarme: T do grão (°C)</label><input id="alLim" type="number" step="0.5" value="30"></div>
+      <div><label>Elevação com ventilador desligado (°C)</label><input id="alElev" type="number" step="0.1" value="0.5"></div>
+      <div><label>Aumento de P estática para alarme (%)</label><input id="alPst" type="number" step="1" value="20"></div>
+    </div>
+    <p class="muted">Limites de alarme configuráveis. Defina-os conforme o seu manejo e o seu histórico; os valores iniciais são apenas exemplos.</p>
+    <div class="tablewrap">
+    <table id="tab">
+      <thead><tr>
+        <th>Data/hora</th><th>T ar (°C)</th><th>UR ar (%)</th><th>T grão topo (°C)</th><th>T grão centro (°C)</th><th>T grão base (°C)</th><th>Ventilador</th><th>Horas acum.</th><th>Teor umidade (%)</th><th>T plenum (°C)</th><th>UR plenum (%)</th><th>P estática (kPa)</th><th>Observações</th><th></th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    </div>
+    <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px">
+      <button class="btn" id="addRow">Adicionar leitura</button>
+      <button class="btn sec" id="copyCsv">Copiar CSV</button>
+      <button class="btn sec" id="clearAll">Limpar registro</button>
+    </div>
+    <div id="alarmRes" style="margin-top:10px"></div>
+    <div id="sumRes" class="res"></div>
+    <div id="csvBox" style="display:none;margin-top:10px">
+      <label>CSV (selecione o texto e copie, caso o botão não funcione)</label>
+      <textarea id="csvTxt" readonly></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="checklist">
+  <div class="card">
+    <h2>Checklist operacional</h2>
+    <p class="muted">Marque os itens à medida que forem concluídos. O estado é salvo neste navegador.</p>
+    <div id="chkList"></div>
+    <div id="chkSum" class="muted" style="margin-top:8px"></div>
+  </div>
+</section>
+
+<section id="controle">
+  <div class="card">
+    <h2>Tipos de controlador</h2>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>Tipo</th><th>Como opera</th><th>Quando faz sentido</th><th>Cuidado</th></tr></thead>
+      <tbody>
+        <tr><td>Termostato único com medidor de horas</td><td>Liga o ventilador quando o ar ambiente fica abaixo do ponto de ajuste.</td><td>Resfriamento eficiente em climas temperados, a custo baixo.</td><td>Não controla umidade; opera mesmo com ar úmido.</td></tr>
+        <tr><td>Termostato duplo (superior e inferior)</td><td>Limita o resfriamento a uma faixa de temperatura.</td><td>Climas frios, para evitar resfriamento excessivo.</td><td>Faixa muito estreita reduz o tempo de ventilação.</td></tr>
+        <tr><td>Eletromecânico com umidade</td><td>Combina termostatos e higrostatos superiores e inferiores, com relés temporizadores.</td><td>Clima com umidade muito variável e instalações com muitos ventiladores.</td><td>Quatro pontos de ajuste simultâneos podem limitar demais a aeração.</td></tr>
+        <tr><td>Diferença de temperatura</td><td>Compara sensor de ar ambiente com sensor na massa de grãos.</td><td>Climas temperados com diferenciais significativos.</td><td>Posicionar o sensor do grão em local representativo.</td></tr>
+        <tr><td>Temporizador de ciclo de 24 horas</td><td>Opera o ventilador em horários fixos.</td><td>Operação simples; bom em fins de semana sem operador.</td><td>Ignora as condições do ar; precisa de reajustes periódicos.</td></tr>
+        <tr><td>Proporcional no tempo (CSIRO)</td><td>Cumpre um número de horas por período, ajustando o termostato automaticamente.</td><td>Climas subtropicais e semiáridos, com grão de baixa umidade.</td><td>Em clima úmido, operação contínua pode reduzir a umidade do grão.</td></tr>
+        <tr><td>Microprocessado (EMC, CWBT, adaptativo)</td><td>Usa equilíbrio ar-grão, temperatura do grão e umidade, com bandas adaptativas.</td><td>Secagem em silo, condicionamento e clima muito variável.</td><td>Exige manutenção preventiva dos sensores de umidade.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section id="ref">
+  <div class="card">
+    <h2>Fontes de consulta</h2>
+    <p class="muted">Para cada fonte, indico onde ela é usada no site e o que foi conferido. Itens marcados como “não verificado” não foram conferidos na fonte original e devem ser checados antes de uso técnico.</p>
+  </div>
+
+  <div class="card">
+    <h3>1. Livro-base</h3>
+    <ul>
+      <li><strong>Noyes, R.T.; Navarro, S. (2002).</strong> <em>The Mechanics and Physics of Modern Grain Aeration Management</em>. CRC Press.<br>
+        <span class="muted">Usada em: triagem da aeração, cálculo de ventilador e energia, equilíbrio do grão (Tabelas 4.1 e 4.2, Eq. 4.16, 4.20 a 4.24), controladores, registro e alarmes (Exemplo 7.14).<br>
+        Conferido: Tabelas 4.1 e 4.2 e Exemplo 4.1 reproduzidos pelo módulo de equilíbrio; Eq. 7.21 e Exemplo 7.13 conferidos com a tradução do capítulo 7.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>2. Fontes citadas pelo livro</h3>
+    <ul>
+      <li><strong>Pfost, H.B.; Rengifo, G.E.; Sauer, D.B. (1976).</strong> <em>High temperature, high humidity grain storage</em>. Paper No. 76-3520, ASAE, St. Joseph, MI.<br>
+        <span class="muted">Origem das constantes de Chung-Pfost e Henderson modificado (Tabelas 4.1 e 4.2 do livro). Não consultada diretamente.</span></li>
+      <li><strong>Hunter, A.J. (1987).</strong> An isostere equation for some common seeds. <em>J. Agric. Eng. Res.</em>, 37, 93–105.<br>
+        <span class="muted">Citada no capítulo 7 (Eq. 7.2 a 7.5). Não está no site porque as constantes não são publicadas no livro. Não consultada diretamente.</span></li>
+      <li><strong>Wilson, S.G.; Desmarchelier, J.M. (1994).</strong> Aeration according to seed wet-bulb temperature. <em>J. Stored Prod. Res.</em>, 30(1), 45–60.<br>
+        <span class="muted">Base do conceito de CWBT e das figuras de zonas de desenvolvimento de insetos. Não consultada diretamente.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>3. Outras fontes encontradas na busca</h3>
+    <ul>
+      <li><strong>Maier, D.E.; Bartosik, R. (2007).</strong> Study of adsorption and desorption equilibrium relationships for yellow dent, white, and waxy corn types using the modified Chung-Pfost equation. <em>Trans. ASABE</em>, 50, 1741–1749. DOI: <a href="https://doi.org/10.13031/2013.23931">10.13031/2013.23931</a><br>
+        <span class="muted">Ajuste independente da equação de Chung-Pfost modificada para milho. Pode ser usado para comparar os coeficientes do livro. Só o resumo foi lido.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>4. Fontes citadas em conversas, não verificadas</h3>
+    <ul class="muted">
+      <li><strong>ASABE D245.6</strong> (<em>Moisture Relationships of Plant-based Agricultural Products</em>). Citada como origem de uma tabela de constantes para milho, trigo e soja. <strong>Não verificado.</strong> Os valores de milho Chung-Pfost e de soja Henderson não batem com o livro. Consulte a norma no catálogo da ASABE.</li>
+      <li><strong>Notas sobre sensores e controladores comerciais</strong> (fornecedores e publicações em redes sociais). Citadas para especificação de cabos, plenum e CO₂. <strong>Não verificado.</strong> Use como lista de funções a exigir, não como dado técnico.</li>
+      <li><strong>Instrução Normativa MAPA nº 29</strong>, citada para exigências de relatório de temperatura. <strong>Não verificado.</strong> Confira o texto oficial antes de usar.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer>Ferramenta de apoio técnico. Os resultados dependem da qualidade das medições informadas.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const num = id => parseFloat(String($(id).value).replace(',', '.'));
+
+// Navegação
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.remove('on'));
+  document.querySelectorAll('section').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  $(b.dataset.t).classList.add('on');
+  window.scrollTo(0, 0);
+}));
+
+// Psicrometria: bulbo úmido (Stull, 2011) e ponto de orvalho (Magnus)
+function wetBulb(T, RH) {
+  return T*Math.atan(0.151977*Math.sqrt(RH+8.313659)) + Math.atan(T+RH) - Math.atan(RH-1.676331)
+       + 0.00391838*Math.pow(RH,1.5)*Math.atan(0.023101*RH) - 4.686035;
+}
+function dewPoint(T, RH) {
+  const b=17.62, c=243.12, g=Math.log(RH/100)+b*T/(c+T);
+  return c*g/(b-g);
+}
+function fanRise(kPa, rho, cp, eff) { return kPa/(rho*cp*eff); }
+
+// Triagem
+function triagem() {
+  const tar=num('tar'), ur=num('ur'), tg=num('tg');
+  if ([tar,ur,tg].some(isNaN) || ur<=0 || ur>100) { $('triRes').innerHTML='<div class="res bad">Verifique os valores informados (UR entre 1 e 100%).</div>'; return; }
+  const dtf = isNaN(num('dtf')) ? 0 : num('dtf');
+  const tarEff = tar + dtf;
+  const tw = wetBulb(tar, ur), td = dewPoint(tar, ur);
+  const margem = tg - tarEff;
+  let nivel='ok', linhas=[];
+  if (margem >= 8) linhas.push('Diferença ar–grão de ' + margem.toFixed(1) + ' °C: acima da faixa de 6 a 8 °C.');
+  else if (margem >= 6) { nivel='warn'; linhas.push('Diferença ar–grão de ' + margem.toFixed(1) + ' °C: na faixa limite (6 a 8 °C).'); }
+  else { nivel='bad'; linhas.push('Diferença ar–grão de ' + margem.toFixed(1) + ' °C: abaixo de 6 °C; o resfriamento é pouco eficiente.'); }
+  if (td > tg) { nivel='bad'; linhas.push('Ponto de orvalho do ar (' + td.toFixed(1) + ' °C) acima da temperatura do grão: risco de umedecimento.'); }
+  else if (td > tg - 2) { if (nivel==='ok') nivel='warn'; linhas.push('Ponto de orvalho (' + td.toFixed(1) + ' °C) muito próximo da temperatura do grão.'); }
+  else linhas.push('Ponto de orvalho do ar (' + td.toFixed(1) + ' °C) abaixo do grão: sem indicação de umedecimento.');
+  if (margem <= 0) nivel='bad';
+  const titulo = {ok:'Condição favorável para aeração', warn:'Condição limítrofe: avalie com cuidado', bad:'Condição desfavorável: não aerar agora'}[nivel];
+  $('triRes').innerHTML = '<div class="res '+nivel+'"><div class="kpi">'+titulo+'</div>'
+    + '<p>Temperatura do ar após ventilador: <b>'+tarEff.toFixed(1)+' °C</b> · Bulbo úmido do ar: <b>'+tw.toFixed(1)+' °C</b> · Ponto de orvalho: <b>'+td.toFixed(1)+' °C</b></p>'
+    + '<ul>'+linhas.map(l=>'<li>'+l+'</li>').join('')+'</ul>'
+    + '<p class="muted">Triagem simplificada: não considera a umidade de equilíbrio do grão nem a camada mofada. Confirme com o cálculo de EMC/ERH.</p></div>';
+}
+$('btnTri').addEventListener('click', triagem);
+
+// Ventilador
+$('btnFan').addEventListener('click', () => {
+  const dT = fanRise(num('pe'), num('rho'), num('cp'), num('eff'));
+  if (!isFinite(dT)) { $('fanRes').innerHTML='<div class="res bad">Valores inválidos.</div>'; return; }
+  $('dtf').value = dT.toFixed(2);
+  $('fanRes').innerHTML = '<div class="res ok"><div class="kpi">Aumento de temperatura: '+dT.toFixed(2)+' °C</div>'
+    + '<p class="muted">Valor copiado para a triagem. Referência do texto: aquecimentos de 3 a 4 °C mantêm a UR reduzida sem excesso de calor; com ventiladores centrífugos de 2,5 a 4,0 kPa o aquecimento pode chegar a cerca de 9 °C.</p></div>';
+});
+$('cfm').addEventListener('input', () => {
+  const v = num('cfm'), d = num('dap');
+  $('cfmo').value = isNaN(v)||isNaN(d)||d<=0 ? '' : (v*48.21/d).toFixed(2);
+});
+$('btnEn').addEventListener('click', () => {
+  const m=num('mas'), q=num('vaz'), h=num('hrs'), p=num('pe'), e=num('eff');
+  if ([m,q,h,p,e].some(isNaN) || e<=0) { $('enRes').innerHTML='<div class="res bad">Preencha massa, vazão, horas, pressão e eficiência.</div>'; return; }
+  const Qs = m*q/3600;             // m³/s
+  const kW = Qs*p/e;               // kW (kPa × m³/s = kW)
+  const kWhT = kW*h/m;             // kWh por tonelada
+  const kWhTot = kW*h;
+  $('enRes').innerHTML = '<div class="res ok"><div class="kpi">Potência: '+kW.toFixed(2)+' kW</div>'
+    + '<p>Energia total: <b>'+kWhTot.toFixed(0)+' kWh</b> · Por tonelada: <b>'+kWhT.toFixed(3)+' kWh/t</b></p>'
+    + '<p class="muted">Ref. do texto: para 6 (m³/h)/t e pressão de 2,5 kPa, a energia depende fortemente da altura da massa. Usar a eficiência real medida no ventilador.</p></div>';
+});
+
+// Registro
+const COLS = ['dt','tar','ur','gt','gc','gb','fan','hrs','umi','obs'];
+function nowStamp(){ const d=new Date(), p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); }
+function addRow(vals) {
+  const tr=document.createElement('tr');
+  const v = vals || {dt:nowStamp(), fan:'desligado'};
+  tr.innerHTML = '<td><input data-k="dt" value="'+(v.dt||'')+'"></td>'
+   + '<td><input data-k="tar" type="number" step="0.1" value="'+(v.tar??'')+'"></td>'
+   + '<td><input data-k="ur" type="number" step="1" value="'+(v.ur??'')+'"></td>'
+   + '<td><input data-k="gt" type="number" step="0.1" value="'+(v.gt??'')+'"></td>'
+   + '<td><input data-k="gc" type="number" step="0.1" value="'+(v.gc??'')+'"></td>'
+   + '<td><input data-k="gb" type="number" step="0.1" value="'+(v.gb??'')+'"></td>'
+   + '<td><select data-k="fan"><option'+(v.fan==='ligado'?' selected':'')+'>ligado</option><option'+(v.fan!=='ligado'?' selected':'')+'>desligado</option></select></td>'
+   + '<td><input data-k="hrs" type="number" step="0.5" value="'+(v.hrs??'')+'"></td>'
+   + '<td><input data-k="umi" type="number" step="0.1" value="'+(v.umi??'')+'"></td>'
+   + '<td><input data-k="plt" type="number" step="0.1" value="'+(v.plt??'')+'"></td>'
+   + '<td><input data-k="plur" type="number" step="1" value="'+(v.plur??'')+'"></td>'
+   + '<td><input data-k="pst" type="number" step="0.01" value="'+(v.pst??'')+'"></td>'
+   + '<td><input data-k="obs" value="'+(v.obs||'').replace(/"/g,'&quot;')+'"></td>'
+   + '<td><button class="btn sec" style="padding:4px 8px">×</button></td>';
+  tr.querySelector('button').addEventListener('click', ()=>{ tr.remove(); saveTab(); summary(); });
+  tr.querySelectorAll('input,select').forEach(i=>i.addEventListener('input', ()=>{ saveTab(); summary(); }));
+  $('tbody').appendChild(tr);
+}
+function readTab() {
+  return [...$('tbody').querySelectorAll('tr')].map(tr => {
+    const o={}; tr.querySelectorAll('[data-k]').forEach(i=>o[i.dataset.k]=i.value); return o;
+  });
+}
+function saveTab(){ try{ localStorage.setItem('aeracao_registro', JSON.stringify(readTab())); }catch(e){} }
+function loadTab(){
+  let rows=[]; try{ rows=JSON.parse(localStorage.getItem('aeracao_registro')||'[]'); }catch(e){}
+  if (rows.length) rows.forEach(addRow); else addRow();
+}
+function summary(){
+  const rows=readTab();
+  const gts=[];
+  let horasMax=0, ligadas=0;
+  rows.forEach(r=>{
+    [r.gt,r.gc,r.gb].forEach(x=>{ const n=parseFloat(x); if(!isNaN(n)) gts.push(n); });
+    const h=parseFloat(r.hrs); if(!isNaN(h)&&h>horasMax) horasMax=h;
+    if(r.fan==='ligado') ligadas++;
+  });
+  renderAlarms(rows);
+  if (!rows.length || !gts.length) { $('sumRes').innerHTML='Sem dados de temperatura do grão para resumir.'; return; }
+  const media=gts.reduce((a,b)=>a+b,0)/gts.length;
+  const mn=Math.min(...gts), mx=Math.max(...gts);
+  $('sumRes').innerHTML = 'Leituras: <b>'+rows.length+'</b> · Temperatura média do grão: <b>'+media.toFixed(1)+' °C</b> · Faixa: <b>'+mn.toFixed(1)+' a '+mx.toFixed(1)+' °C</b> · Horas acumuladas (último valor): <b>'+horasMax+'</b> · Leituras com ventilador ligado: <b>'+ligadas+'</b>'
+    + (mx-mn>5 ? '<br><span class="muted">Diferença de mais de 5 °C entre pontos do grão: verifique a uniformidade do resfriamento.</span>' : '');
+}
+function renderAlarms(rows){
+  const limT=parseFloat($('alLim').value), elev=parseFloat($('alElev').value), pctP=parseFloat($('alPst').value);
+  const alertas=[];
+  const mediaT = r => { const v=[r.gt,r.gc,r.gb].map(parseFloat).filter(x=>!isNaN(x)); return v.length? v.reduce((a,b)=>a+b,0)/v.length : null; };
+  let basePst=null;
+  rows.forEach((r,i)=>{
+    const m=mediaT(r), ref=`leitura ${i+1}`;
+    if (!isNaN(limT) && [r.gt,r.gc,r.gb].some(x=>!isNaN(parseFloat(x)) && parseFloat(x)>=limT))
+      alertas.push(`${ref}: temperatura do grão igual ou acima de ${limT} °C.`);
+    if (i>0 && r.fan==='desligado' && m!==null) {
+      const pm=mediaT(rows[i-1]);
+      if (pm!==null && !isNaN(elev) && m-pm>=elev)
+        alertas.push(`${ref}: temperatura média do grão subiu ${(m-pm).toFixed(1)} °C com o ventilador desligado.`);
+    }
+    const p=parseFloat(r.pst);
+    if (r.fan==='ligado' && !isNaN(p)) {
+      if (basePst===null) basePst=p;
+      else if (!isNaN(pctP) && p>=basePst*(1+pctP/100))
+        alertas.push(`${ref}: pressão estática ${p.toFixed(2)} kPa, acima de ${pctP}% sobre a primeira leitura com ventilador ligado (${basePst.toFixed(2)} kPa). Verifique crosta ou bloqueio.`);
+    }
+  });
+  $('alarmRes').innerHTML = alertas.length
+    ? '<div class="res bad"><div class="kpi">'+alertas.length+' alerta(s)</div><ul>'+alertas.map(a=>'<li>'+a+'</li>').join('')+'</ul></div>'
+    : '<div class="res ok">Nenhum alerta com os limites atuais.</div>';
+}
+function toCsv(){
+  const head=['data_hora','T_ar_C','UR_ar_pct','T_grao_topo_C','T_grao_centro_C','T_grao_base_C','ventilador','horas_acum','umidade_grao_pct','T_plenum_C','UR_plenum_pct','P_estatica_kPa','obs'];
+  const lines=[head.join(';')];
+  readTab().forEach(r=>lines.push([r.dt,r.tar,r.ur,r.gt,r.gc,r.gb,r.fan,r.hrs,r.umi,r.plt,r.plur,r.pst,(r.obs||'').replace(/;/g,',')].join(';')));
+  return lines.join('\n');
+}
+$('addRow').addEventListener('click', ()=>{ addRow(); saveTab(); summary(); });
+$('copyCsv').addEventListener('click', async ()=>{
+  const txt=toCsv(); $('csvBox').style.display='block'; $('csvTxt').value=txt;
+  try { await navigator.clipboard.writeText(txt); $('sumRes').insertAdjacentHTML('beforeend','<br><span class="muted">CSV copiado para a área de transferência.</span>'); }
+  catch(e){ $('csvTxt').select(); }
+});
+$('clearAll').addEventListener('click', ()=>{
+  if(!confirm('Apagar todo o registro desta página?')) return;
+  $('tbody').innerHTML=''; saveTab(); addRow(); saveTab(); summary();
+});
+['alLim','alElev','alPst'].forEach(id=>$(id).addEventListener('input', summary));
+loadTab(); summary();
+
+// Checklist
+const ITENS = [
+ ['Antes da colheita','Verificar a limpeza do grão e a proporção de finos e grãos quebrados; esses materiais aumentam a resistência ao fluxo de ar.'],
+ ['Antes da colheita','Conferir os dutos, a localização das saídas e a inclinação do topo da massa (grão em forma de pico).'],
+ ['Antes da colheita','Verificar o estado dos ventiladores, as correias, as proteções e a eficiência em operação.'],
+ ['Antes da colheita','Calibrar os sensores de umidade relativa; a deriva de ±3 a 5% altera o EMC calculado.'],
+ ['Antes da colheita','Consultar o histórico meteorológico local (idealmente 10 a 30 anos) para estimar as horas de ventilação úteis.'],
+ ['Início da operação','Registrar temperatura do grão em vários pontos, em camadas e no centro do silo, antes de ligar o ventilador.'],
+ ['Início da operação','Definir os pontos de ajuste do controlador sem restringir em excesso (evitar bandas muito estreitas).'],
+ ['Início da operação','Confirmar que o controlador liga e desliga o ventilador conforme as condições programadas.'],
+ ['Durante a operação','Verificar a pressão estática do ventilador: aumento contínuo pode indicar crosta mofada ou bloqueio.'],
+ ['Durante a operação','Inspecionar a superfície do grão em busca de crostas, mofo, umidade ou odores anormais.'],
+ ['Durante a operação','Registrar ao menos uma vez por semana: temperaturas, umidades, horas acumuladas e observações.'],
+ ['Durante a operação','Evitar aeração com ar úmido em dias quentes; checar a regra de diferença de 6 a 8 °C.'],
+ ['Durante a operação','Quando a aeração for de pressão, considerar o aquecimento do ar pelo ventilador ao definir o ponto de ajuste.'],
+ ['Manutenção','Fazer manutenção preventiva dos sensores e registradores, principalmente em armazéns empoeirados.'],
+ ['Manutenção','Revisar o registro de horas dos ventiladores e comparar com o planejado.'],
+ ['Encerramento','Ao final do período de resfriamento, registrar a temperatura final do grão e encerrar a aeração conforme o objetivo.']
+];
+const chkState = (()=>{ try{ return JSON.parse(localStorage.getItem('aeracao_checklist')||'{}'); }catch(e){ return {}; } })();
+let lastGroup='';
+ITENS.forEach((it,i)=>{
+  if (it[0]!==lastGroup) { lastGroup=it[0]; const h=document.createElement('h3'); h.textContent=it[0]; $('chkList').appendChild(h); }
+  const d=document.createElement('label'); d.className='chk'; d.style.color='var(--ink)';
+  const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!chkState[i];
+  cb.addEventListener('change', ()=>{ chkState[i]=cb.checked; try{ localStorage.setItem('aeracao_checklist', JSON.stringify(chkState)); }catch(e){} updChk(); });
+  const sp=document.createElement('span'); sp.textContent=it[1];
+  d.appendChild(cb); d.appendChild(sp); $('chkList').appendChild(d);
+});
+function updChk(){
+  const feitos=ITENS.filter((_,i)=>chkState[i]).length;
+  $('chkSum').textContent = 'Concluídos: '+feitos+' de '+ITENS.length;
+}
+updChk();
+
+// ===== Equilíbrio do grão: Chung-Pfost e Henderson modificado (livro Noyes & Navarro, 2002, Tabelas 4.1 e 4.2) =====
+const EQ_GRAOS = [
+ {nome:'Cevada (barley)',        cp:[761.74,19.889,91.323],  hd:[2.2919e-5,2.0123,195.267]},
+ {nome:'Feijão (beans, edible)', cp:[671.78,14.964,120.098], hd:[3.5953e-5,1.7639,193.091]},
+ {nome:'Milho (yellow dent)',    cp:[312.31,16.958,30.205],  hd:[8.6541e-5,1.8634,49.810]},
+ {nome:'Amendoim (kernel)',      cp:[254.98,29.243,33.892],  hd:[65.0413e-5,1.4984,50.560]},
+ {nome:'Amendoim (pod)',         cp:[521.99,17.903,12.354],  hd:[6.6587e-5,2.5362,23.318]},
+ {nome:'Arroz em casca (rough)', cp:[594.65,21.733,35.703],  hd:[1.9187e-5,2.4451,51.161]},
+ {nome:'Sorgo (sorghum)',        cp:[1099.68,19.644,102.849],hd:[0.8532e-5,2.4757,113.725]},
+ {nome:'Soja (soybean)',         cp:[138.45,14.967,24.576],  hd:[50.3633e-5,1.3628,43.016]},
+ {nome:'Trigo durum',            cp:[921.69,18.077,112.350], hd:[2.5738e-5,2.2110,70.318]},
+ {nome:'Trigo duro (hard)',      cp:[529.45,17.609,50.998],  hd:[2.3008e-5,2.2857,55.815]},
+ {nome:'Trigo mole (soft)',      cp:[725.89,23.607,35.662],  hd:[1.2300e-5,2.5558,64.346]}
+];
+function eqPsat(Tc){ const TK=Tc+273.15; return 6.0e25/Math.pow(TK,5)*Math.exp(-6800/TK); }
+function eqCpW(r,T,A,B,C){ return -(1/B)*Math.log(-((T+C)/A)*Math.log(r)); }
+function eqCpR(W,T,A,B,C){ return Math.exp(-(A/(T+C))*Math.exp(-B*W)); }
+function eqHdW(r,T,K,N,C){ return 0.01*Math.pow(Math.log(1-r)/(-K*(T+C)),1/N); }
+function eqHdR(W,T,K,N,C){ return 1-Math.exp(-K*(T+C)*Math.pow(100*W,N)); }
+function eqBase(W){ return {bs:100*W, bu:100*W/(1+W)}; }
+
+(function initEq(){
+  const sel=$('eqGrao');
+  EQ_GRAOS.forEach((g,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=g.nome; sel.appendChild(o); });
+  sel.value='2';
+  $('eqTipo').addEventListener('change', ()=>{
+    const w=$('eqTipo').value==='w';
+    $('eqValLbl').textContent = w ? 'Umidade absoluta do ar (g/kg)' : 'Umidade relativa do ar (%)';
+    $('eqVal').value = w ? '14' : '70.8';
+  });
+})();
+
+// Converte o valor do ar em UR de equilíbrio (fração)
+function eqRFromAir(T){
+  const tipo=$('eqTipo').value, v=num('eqVal'), P=num('eqP');
+  if (tipo==='w') {
+    const w=v/1000; const pw=w*P/(0.622+w);
+    return pw/eqPsat(T);
+  }
+  return v/100;
+}
+
+function eqRender(html){ $('eqRes').innerHTML=html; }
+
+function eqEmc(){
+  const g=EQ_GRAOS[+$('eqGrao').value], T=num('eqT');
+  const r=eqRFromAir(T);
+  if (isNaN(T)||isNaN(r)||r<=0||r>=1) { eqRender('<div class="res bad">Informe valores válidos. A UR de equilíbrio deve estar entre 0 e 100%.</div>'); return; }
+  const [A,B,C]=g.cp, [K,N,C2]=g.hd;
+  const wcp=eqCpW(r,T,A,B,C), whd=eqHdW(r,T,K,N,C2);
+  const bcp=eqBase(wcp), bhd=eqBase(whd);
+  eqRender('<div class="res ok"><div class="kpi">'+g.nome+' · '+T.toFixed(1)+' °C · UR de equilíbrio do ar = '+(100*r).toFixed(2)+'%</div>'
+   +'<div class="tablewrap"><table><thead><tr><th>Modelo</th><th>W (base seca, fração)</th><th>Base seca (%)</th><th>Base úmida (%)</th></tr></thead><tbody>'
+   +'<tr><td>Chung-Pfost</td><td>'+wcp.toFixed(4)+'</td><td>'+bcp.bs.toFixed(2)+'</td><td>'+bcp.bu.toFixed(2)+'</td></tr>'
+   +'<tr><td>Henderson modificado</td><td>'+whd.toFixed(4)+'</td><td>'+bhd.bs.toFixed(2)+'</td><td>'+bhd.bu.toFixed(2)+'</td></tr>'
+   +'</tbody></table></div>'
+   +'<p class="muted">Verifique a faixa de validade do modelo antes de usar o resultado em decisão de campo.</p></div>');
+}
+
+function eqErh(){
+  const g=EQ_GRAOS[+$('eqGrao').value], T=num('eqT'), mu=num('eqMu');
+  if (isNaN(T)||isNaN(mu)||mu<=0||mu>=100) { eqRender('<div class="res bad">Informe temperatura e teor de umidade válidos (0 a 100% base úmida).</div>'); return; }
+  const W=(mu/100)/(1-mu/100);
+  const [A,B,C]=g.cp, [K,N,C2]=g.hd;
+  const rcp=eqCpR(W,T,A,B,C), rhd=eqHdR(W,T,K,N,C2);
+  eqRender('<div class="res ok"><div class="kpi">'+g.nome+' · '+T.toFixed(1)+' °C · '+mu.toFixed(2)+'% base úmida</div>'
+   +'<div class="tablewrap"><table><thead><tr><th>Modelo</th><th>UR de equilíbrio (%)</th></tr></thead><tbody>'
+   +'<tr><td>Chung-Pfost</td><td>'+(100*rcp).toFixed(2)+'</td></tr>'
+   +'<tr><td>Henderson modificado</td><td>'+(100*rhd).toFixed(2)+'</td></tr>'
+   +'</tbody></table></div></div>');
+}
+
+function eqTeste(){
+  // Exemplo 4.1 do livro: milho yellow dent, 25 °C, UR de equilíbrio r = 0,708 (valor usado no livro)
+  $('eqGrao').value='2'; $('eqT').value='25'; $('eqTipo').value='ur';
+  $('eqValLbl').textContent='Umidade relativa do ar (%)'; $('eqVal').value='70.8';
+  const T=25, r=0.708;
+  const g=EQ_GRAOS[2];
+  const wcp=eqCpW(r,T,g.cp[0],g.cp[1],g.cp[2]), whd=eqHdW(r,T,g.hd[0],g.hd[1],g.hd[2]);
+  const okcp=Math.abs(wcp-0.1649)<0.0005, okhd=Math.abs(whd-0.1671)<0.0005;
+  eqRender('<div class="res '+(okcp&&okhd?'ok':'bad')+'"><div class="kpi">'+(okcp&&okhd?'Teste aprovado':'Teste reprovado')+'</div>'
+   +'<p>Entrada: r = 0,708 (valor do livro).</p>'
+   +'<ul><li>Chung-Pfost: '+wcp.toFixed(4)+' base seca (livro: 0,1649; 14,15% base úmida). '+(okcp?'OK':'FALHOU')+'</li>'
+   +'<li>Henderson: '+whd.toFixed(4)+' base seca (livro: 0,1671; 14,3% base úmida). '+(okhd?'OK':'FALHOU')+'</li></ul>'
+   +'<p class="muted">Nota: o livro calcula p_w = 2244,5 Pa a partir de w = 0,014 com denominador 0,622 + 0,01. Pela Eq. 3.16 com w = 0,014, p_w ≈ 2230 Pa e r ≈ 0,704. Por isso o teste usa r = 0,708 diretamente.</p></div>');
+}
+
+$('btnEmc').addEventListener('click', eqEmc);
+$('btnErh').addEventListener('click', eqErh);
+$('btnTeste').addEventListener('click', eqTeste);
+</script>
+</body>
+</html>
